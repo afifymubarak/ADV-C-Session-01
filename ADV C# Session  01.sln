@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp1", "ConsoleApp1\ConsoleApp1.csproj", "{7A976691-9E19-45E2-92A4-2ED733F53BFF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ADV C# Session  01", "ConsoleApp1\ADV C# Session  01.csproj", "{7A976691-9E19-45E2-92A4-2ED733F53BFF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
