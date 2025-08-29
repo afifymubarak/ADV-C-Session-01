@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,55 +7,40 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    internal class FixedSizeList<T>
+    internal class FixedSizeList<T> :IEnumerable<T>
     {
-
-        private T[] items;      
-        private int count;      
+        public int Capacity { get; set; }
+        public List<T> List { get; set; }
 
         public FixedSizeList(int capacity)
         {
-            if (capacity <= 0)
+            this.Capacity = capacity;
+            List = new List<T>(capacity);
+            
+        }
+
+        public  void Add(T item)
+        {
+            if (List.Count>=Capacity)
             {
-                Console.WriteLine("Capacity must be greater than zero. Default = 1");
-                capacity = 1;
+                throw new InvalidOperationException("list is  maximum");
             }
-
-            items = new T[capacity];
-            count = 0;
+        List.Add(item);
         }
 
-        public void Add(T item)
+        public T get(int index)
         {
-            if (count >= items.Length)
-            {
-                Console.WriteLine(" List is full! Cannot add more elements.");
-                return;
-            }
-
-            items[count] = item;
-            count++;
+            return List[index];
         }
 
-        public T Get(int index)
+        public IEnumerator<T> GetEnumerator()
         {
-            if (index < 0 || index >= count)
-            {
-                Console.WriteLine("❌ Invalid index!");
-                return default(T); 
-            }
-
-            return items[index];
+            return List.GetEnumerator();
         }
 
-        public int Count
+        IEnumerator IEnumerable.GetEnumerator()
         {
-            get { return count; }
-        }
-
-        public int Capacity
-        {
-            get { return items.Length; }
+            return GetEnumerator();
         }
     }
 }

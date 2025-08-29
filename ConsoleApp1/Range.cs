@@ -6,34 +6,31 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp1
 {
-    internal class Range<T> where T : IComparable<T>
+    public class Range<T> where  T:IComparable<T>
     {
-        #region Attributes
-        private T min;
-        private T max;
-        #endregion
-        #region Constractor
-        public Range(T min, T max)
-        {
-            this.min = min;
-            this.max = max;
-        }
-        #endregion
 
-        public bool IsInRange(T value)
+        public T Min { get; set; }
+        public T Max { get; set; }
+        public Range(T min ,T max)
         {
-            return value.CompareTo(min) >= 0 && value.CompareTo(max) <= 0;
+            Min = min;  
+            Max = max;
+            
         }
 
-        public double Length()
+        public  bool IsInRange(T num)
         {
-            double dMin = Convert.ToDouble(min);
-            double dMax = Convert.ToDouble(max);
-            return dMax - dMin;
-
+            return num.CompareTo(Min) >= 0 && num.CompareTo(Max) <= 0;
+        
         }
 
+        public  T Length()
+        {
+            dynamic x= Min;
+            dynamic y= Max;
 
+            return y - x;
+        }
 
     }
 }
